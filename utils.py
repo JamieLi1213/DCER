@@ -33,7 +33,6 @@ class ReplayBuffer:
 
     def sample(self, batch_size: int) -> Tuple[torch.Tensor, ...]:
         """随机采样一批经验"""
-        #indices = np.random.randint(0, self.size, size=batch_size)
         indices = np.random.choice(self.size, size=batch_size, replace=False)
         return self._get_samples_by_indices(indices)
 
